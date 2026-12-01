@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TARGETGATE_TITLE__ · TargetGate 立项决策沙盘</title>
+<style>
+:root[data-theme="dark"] {
+  --bg: #0b101b;
+  --bg-elev: #121a2b;
+  --bg-card: #172136;
+  --bg-soft: #1e2b45;
+  --border: #2a3958;
+  --text: #e6edf7;
+  --text-muted: #95a5c0;
+  --accent: #4da3ff;
+  --fact-bg: rgba(16, 185, 129, 0.16);
+  --fact-fg: #34d399;
+  --fact-bd: rgba(52, 211, 153, 0.45);
+  --trial-bg: rgba(59, 130, 246, 0.18);
+  --trial-fg: #60a5fa;
+  --trial-bd: rgba(96, 165, 250, 0.45);
+  --hypo-bg: rgba(245, 158, 11, 0.18);
+  --hypo-fg: #fbbf24;
+  --hypo-bd: rgba(251, 191, 36, 0.45);
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --danger-fg: #f87171;
+  --danger-bd: rgba(248, 113, 113, 0.45);
+  --go-bg: rgba(16, 185, 129, 0.2);
+  --cond-bg: rgba(245, 158, 11, 0.2);
+  --nogo-bg: rgba(239, 68, 68, 0.22);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme="light"] {
+  --bg: #f3f6fb;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-soft: #eef3fa;
+  --border: #d5dfee;
+  --text: #142033;
+  --text-muted: #566782;
+  --accent: #1d6fe8;
+  --fact-bg: #e6f9f1;
+  --fact-fg: #0b7a53;
+  --fact-bd: #86dec0;
+  --trial-bg: #eaf2ff;
+  --trial-fg: #1858b8;
+  --trial-bd: #9ac0fa;
+  --hypo-bg: #fff6e5;
+  --hypo-fg: #9c5b00;
+  --hypo-bd: #f5cd82;
+  --danger-bg: #fdecec;
+  --danger-fg: #b91c1c;
+  --danger-bd: #f3a6a6;
+  --go-bg: #def7ec;
+  --cond-bg: #fef3c7;
+  --nogo-bg: #fee2e2;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  min-height: 100vh;
+  isolation: isolate;
+}
+.main {
+  padding: 20px 26px 60px;
+  max-width: 1440px;
+  min-width: 0;
+  z-index: 1;
+}
+/* 右侧溯源抽屉：桌面常驻；窄屏改为固定浮层，避免叠在正文上 */
+.drawer {
+  background: var(--bg-elev);
+  border-left: 1px solid var(--border);
+  padding: 18px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  min-width: 0;
+  z-index: 2;
+}
+.drawer-backdrop {
+  display: none;
+}
+@media (max-width: 1180px) {
+  .layout { grid-template-columns: 1fr; }
+  .drawer {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: min(400px, 92vw);
+    height: 100vh;
+    z-index: 60;
+    transform: translateX(105%);
+    transition: transform .2s ease;
+    box-shadow: -8px 0 28px rgba(0,0,0,.28);
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.55);
+    z-index: 55;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+  }
+  .drawer-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.topbar {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px;
+  border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-muted);
+}
+h1 { margin: 0; font-size: 22px; letter-spacing: 0.2px; }
+.verdict-box {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border);
+  margin-top: 14px;
+}
+.verdict-GO { background: var(--go-bg); border-color: var(--fact-bd); }
+.verdict-CONDITIONAL_GO { background: var(--cond-bg); border-color: var(--hypo-bd); }
+.verdict-NO_GO { background: var(--nogo-bg); border-color: var(--danger-bd); }
+.verdict-badge {
+  font-weight: 800; font-size: 15px; padding: 6px 14px; border-radius: 8px;
+  white-space: nowrap; letter-spacing: 0.5px;
+  border: 1px solid currentColor;
+}
+.verdict-GO .verdict-badge { color: var(--fact-fg); }
+.verdict-CONDITIONAL_GO .verdict-badge { color: var(--hypo-fg); }
+.verdict-NO_GO .verdict-badge { color: var(--danger-fg); }
+.headline { font-size: 15px; font-weight: 600; }
+.blind-banner {
+  margin-top: 10px; font-size: 12px; color: var(--text-muted);
+  padding: 7px 12px; border-radius: 8px; background: var(--bg-soft); border-left: 3px solid var(--accent);
+}
+.kill-strip {
+  margin-top: 14px; background: var(--danger-bg); border: 1px solid var(--danger-bd);
+  border-radius: 10px; padding: 12px 15px;
+}
+.kill-title { font-weight: 700; color: var(--danger-fg); margin-bottom: 8px; font-size: 13px; }
+.kill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.kill-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 12px; font-size: 13px;
+}
+.toolbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 18px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+.btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button.tab-btn, button.filter-btn, button.action-btn {
+  cursor: pointer; border: 1px solid var(--border); background: var(--bg-soft);
+  color: var(--text); border-radius: 7px; padding: 5px 11px; font-size: 12.5px;
+  transition: all .15s ease;
+}
+button.tab-btn.active, button.filter-btn.active {
+  background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600;
+}
+button:hover { opacity: 0.92; }
+.section {
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 20px; margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.section.hidden { display: none; }
+.sec-head {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+}
+.sec-title { margin: 0; font-size: 16px; font-weight: 700; }
+.sec-sub { font-size: 12px; color: var(--text-muted); }
+
+/* 证据三级角标与引用按钮 */
+.fid-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 1px 7px; margin: 0 2px; border-radius: 5px; font-size: 11.5px;
+  font-weight: 600; cursor: pointer; border: 1px solid transparent;
+  vertical-align: baseline; transition: opacity .15s, transform .1s;
+}
+.fid-chip:hover { transform: translateY(-1px); }
+.tier-approved_fact { background: var(--fact-bg); color: var(--fact-fg); border-color: var(--fact-bd); }
+.tier-clinical_trial { background: var(--trial-bg); color: var(--trial-fg); border-color: var(--trial-bd); }
+.tier-hypothesis { background: var(--hypo-bg); color: var(--hypo-fg); border-color: var(--hypo-bd); }
+body[data-tier-filter="approved_fact"] .fid-chip:not(.tier-approved_fact),
+body[data-tier-filter="clinical_trial"] .fid-chip:not(.tier-clinical_trial),
+body[data-tier-filter="hypothesis"] .fid-chip:not(.tier-hypothesis) {
+  opacity: 0.18; filter: grayscale(1);
+}
+
+/* 视图 1：患者流与时空沙盘 */
+.flow-list { display: flex; flex-direction: column; gap: 10px; }
+.flow-node {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 15px;
+  display: grid; grid-template-columns: 220px minmax(0, 1fr) 150px; gap: 14px; align-items: center;
+}
+@media (max-width: 820px) { .flow-node { grid-template-columns: 1fr; } }
+.bar-wrap { display: flex; flex-direction: column; gap: 6px; }
+.bar-line { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+.bar-track { flex: 1; height: 10px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; }
+.bar-fill-t0 { height: 100%; background: #64748b; border-radius: 999px; }
+.bar-fill-tl { height: 100%; background: var(--accent); border-radius: 999px; }
+.delta-tag { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; text-align: center; }
+.delta-shrink { background: var(--danger-bg); color: var(--danger-fg); border: 1px solid var(--danger-bd); }
+.delta-expand { background: var(--fact-bg); color: var(--fact-fg); border: 1px solid var(--fact-bd); }
+.delta-stable { background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border); }
+.driver-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; margin-top: 14px; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 13px 15px;
+}
+.card h4 { margin: 0 0 6px; font-size: 14px; }
+.muted { color: var(--text-muted); font-size: 12.5px; }
+
+/* 视图 2：四把尺子 */
+.ruler-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.kv-row { margin-top: 7px; font-size: 13px; }
+.kv-label { color: var(--text-muted); font-size: 12px; font-weight: 600; display: block; }
+
+/* 视图 3：天选适应症五维标尺 */
+.score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+.dim-row { margin-bottom: 9px; }
+.dim-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 3px; }
+.dim-bar { height: 7px; background: var(--bg-soft); border-radius: 99px; overflow: hidden; margin-bottom: 3px; }
+.dim-bar > div { height: 100%; background: var(--accent); border-radius: 99px; }
+
+/* 视图 4：竞品表、跨试验锁死与失败坟场 */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+th { background: var(--bg-soft); color: var(--text-muted); font-weight: 600; font-size: 12px; }
+.indirect-lock {
+  margin-top: 5px; padding: 5px 8px; border-radius: 6px; font-size: 12px;
+  background: var(--hypo-bg); color: var(--hypo-fg); border: 1px solid var(--hypo-bd); font-weight: 600;
+}
+.h2h-tag {
+  display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 11.5px;
+  background: var(--fact-bg); color: var(--fact-fg); border: 1px solid var(--fact-bd); font-weight: 600;
+}
+.tomb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 12px; }
+.tomb-card {
+  background: var(--bg-card); border: 1px dashed var(--danger-bd);
+  border-radius: 10px; padding: 12px 14px;
+}
+.death-tag {
+  display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 11px;
+  background: var(--danger-bg); color: var(--danger-fg); margin-right: 4px; font-weight: 600;
+}
+
+/* 视图 5：九宫格覆盖 */
+.cov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.cov-status-verified { color: var(--fact-fg); font-weight: 700; font-size: 12px; }
+.cov-status-confirmed_empty { color: var(--trial-fg); font-weight: 700; font-size: 12px; }
+.cov-status-dead_end { color: var(--hypo-fg); font-weight: 700; font-size: 12px; }
+
+.drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; gap: 8px; }
+.finding-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 9px; padding: 12px; margin-bottom: 10px; transition: border-color .15s;
+  position: relative;
+}
+.finding-card.active {
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 12px;
+}
+.quote-box {
+  margin: 8px 0; padding: 8px 10px; background: var(--bg-soft);
+  border-left: 3px solid var(--accent); border-radius: 4px; font-size: 12.5px;
+  word-break: break-word;
+}
+a { color: var(--accent); text-decoration: none; word-break: break-all; }
+a:hover { text-decoration: underline; }
+</style>
+</head>
+<body data-tier-filter="all">
+<div class="layout">
+  <main class="main">
+    <header class="topbar" id="cockpit"></header>
+
+    <nav class="toolbar">
+      <div class="btn-group" id="viewTabs">
+        <button class="tab-btn active" data-view="all">全画布同屏（投屏）</button>
+        <button class="tab-btn" data-view="sec-flow">① 患者流与T+5沙盘</button>
+        <button class="tab-btn" data-view="sec-rulers">② 四把尺子拆需求</button>
+        <button class="tab-btn" data-view="sec-score">③ 天选适应症与排雷</button>
+        <button class="tab-btn" data-view="sec-comp">④ 竞品·锁死对比·坟场</button>
+        <button class="tab-btn" data-view="sec-cov">⑤ 九宫格覆盖对账</button>
+      </div>
+      <div class="btn-group">
+        <span class="muted">证据滤镜：</span>
+        <button class="filter-btn active" data-tier="all">全部</button>
+        <button class="filter-btn" data-tier="approved_fact">实锤(已获批/法定)</button>
+        <button class="filter-btn" data-tier="clinical_trial">临床期数据</button>
+        <button class="filter-btn" data-tier="hypothesis">临床前/机制假设</button>
+        <button class="action-btn" id="themeBtn">切换浅色/深色</button>
+      </div>
+    </nav>
+
+    <section class="section" id="sec-flow">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">① 患者流串透屁股 & 时空动态洗牌沙盘</h2>
+          <div class="sec-sub">拒绝拿今天的静态二线空白当上市时的市场——咬住前线强化截流与耐药谱洗牌</div>
+        </div>
+        <div class="btn-group" id="timeModeBtns">
+          <button class="filter-btn active" data-tmode="both">T0 → 上市年同屏对比</button>
+          <button class="filter-btn" data-tmode="t0">只看当前现状 (T0)</button>
+          <button class="filter-btn" data-tmode="tl">只看预计上市年</button>
+        </div>
+      </div>
+      <div id="flowContainer"></div>
+    </section>
+
+    <section class="section" id="sec-rulers">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">② 四把尺子拆解「未满足临床需求」</h2>
+          <div class="sec-sub">需求不是单一物理量：医生看硬终点、患者看体面与耐受、支付方看性价比、药企看峰值与拓展</div>
+        </div>
+        <div class="btn-group" id="rulerBtns">
+          <button class="filter-btn active" data-role="all">四方同屏对比</button>
+          <button class="filter-btn" data-role="clinician">临床医生</button>
+          <button class="filter-btn" data-role="patient">患者</button>
+          <button class="filter-btn" data-role="payer">支付方</button>
+          <button class="filter-btn" data-role="pharma_bd">药企 / MNC BD</button>
+        </div>
+      </div>
+      <div id="rulerContainer"></div>
+    </section>
+
+    <section class="section" id="sec-score">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">③ Biotech「天选适应症」五维标尺 & 全链条风险排雷</h2>
+          <div class="sec-sub">标杆药商业验证 · 现有 SoC 硬缺口 · 精准分层切口 · 多机制容纳度 · 相邻适应症谱系扩展</div>
+        </div>
+      </div>
+      <div id="scoreContainer"></div>
+    </section>
+
+    <section class="section" id="sec-comp">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">④ 竞争矩阵 · 跨试验锁死对比 · 失败项目坟场</h2>
+          <div class="sec-sub">非头对头数据强制锁死不可比因素；别人的坟场就是这个赛道的系统性风险地图</div>
+        </div>
+        <div class="btn-group">
+          <input id="compSearch" type="search" placeholder="筛选药物/代号/企业/机制..." style="padding:5px 10px;border-radius:7px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);font-size:12.5px;">
+        </div>
+      </div>
+      <div id="compContainer"></div>
+    </section>
+
+    <section class="section" id="sec-cov">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">⑤ 九宫格信源覆盖对账 & 未解决盲区（DeadEnd）</h2>
+          <div class="sec-sub">核验全分子代号词典、中美临床双库、招股书/10-K/ByDrug 差集对账是否真正闭合</div>
+        </div>
+      </div>
+      <div id="covContainer"></div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="drawer" aria-label="原文证据溯源抽屉">
+    <div class="drawer-head">
+      <div>
+        <strong>原文证据溯源抽屉</strong>
+        <div class="muted" id="drawerCount">点击画布任意 [F#] 定位原文</div>
+      </div>
+      <button class="action-btn" id="closeDrawerBtn" type="button">关闭</button>
+    </div>
+    <div id="findingsList"></div>
+  </aside>
+</div>
+
+<script id="targetgate-data" type="application/json">
+__TARGETGATE_PAYLOAD__
+</script>
+<script>
+(function() {
+  const PAYLOAD = JSON.parse(document.getElementById("targetgate-data").textContent);
+  const C = PAYLOAD.canvas;
+  const F = PAYLOAD.findings || {};
+  const COV_LABELS = PAYLOAD.coverage_labels || {};
+
+  const TIER_LABELS = {
+    approved_fact: "实锤·获批/法定",
+    clinical_trial: "临床期数据",
+    hypothesis: "临床前/假设"
+  };
+  const LEVEL_LABELS = { primary: "一手源", secondary: "二手源" };
+  const VERDICT_LABELS = {
+    GO: "GO · 建议立项推进",
+    CONDITIONAL_GO: "CONDITIONAL GO · 有条件立项",
+    NO_GO: "NO-GO · 建议枪毙/暂缓"
+  };
+  const ROLE_NAMES = {
+    clinician: "临床医生尺子（疗效硬指标）",
+    patient: "患者尺子（生存体面与耐受）",
+    payer: "支付方尺子（医保/商保性价比）",
+    pharma_bd: "药企与 MNC BD 尺子（峰值与拓展）"
+  };
+  const DIM_NAMES = {
+    commercial_validation: "1. 重磅药商业验证（免市场教育）",
+    soc_hard_gap: "2. 现有 SoC 明确硬缺口",
+    stratification_clarity: "3. 标志物/突变精准分层切口",
+    multi_moa_fit: "4. 多机制并存与联用空间",
+    indication_expansion: "5. 相邻适应症谱系扩展潜力"
+  };
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderChips(fids) {
+    if (!Array.isArray(fids) || !fids.length) return "";
+    return fids.map(function(fid) {
+      const item = F[fid] || { tier: "clinical_trial", title: fid };
+      const t = item.tier || "clinical_trial";
+      return '<span class="fid-chip tier-' + esc(t) + '" data-fid="' + esc(fid) + '" title="' + esc(item.title || "") + '">[' + esc(fid) + ']</span>';
+    }).join("");
+  }
+
+  // 顶部裁决舱
+  function renderCockpit() {
+    const m = C.meta || {};
+    const d = C.decision || {};
+    const kills = (d.kill_criteria || []).map(function(k) {
+      return '<div class="kill-card">' +
+        '<div><strong>枪毙条件：</strong>' + esc(k.condition) + ' ' + renderChips(k.finding_ids) + '</div>' +
+        '<div class="muted" style="margin-top:4px;"><strong>观测阈值：</strong>' + esc(k.trigger_metric) + '</div>' +
+        '<div class="muted"><strong>当前信号：</strong>' + esc(k.current_signal) + '</div>' +
+      '</div>';
+    }).join("");
+
+    const bullets = (d.rationale_bullets || []).map(function(b) {
+      return '<li>' + esc(b.text || b) + ' ' + renderChips(b.finding_ids || []) + '</li>';
+    }).join("");
+
+    document.getElementById("cockpit").innerHTML =
+      '<div class="top-row">' +
+        '<div>' +
+          '<h1>' + esc(m.title) + '</h1>' +
+          '<div class="meta-pills">' +
+            '<span class="pill">靶点：<strong>' + esc(m.target) + '</strong></span>' +
+            '<span class="pill">核心适应症：<strong>' + esc(m.primary_indication) + '</strong></span>' +
+            '<span class="pill">立项模式：' + esc(m.entry_mode) + '</span>' +
+            '<span class="pill">地域范围：' + esc(m.region_scope) + '</span>' +
+            '<span class="pill">检索日：' + esc(m.retrieved_date) + ' ｜ 数据截止日：' + esc(m.cutoff_date) + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="verdict-box verdict-' + esc(d.verdict) + '">' +
+        '<div class="verdict-badge">' + esc(VERDICT_LABELS[d.verdict] || d.verdict) + '</div>' +
+        '<div>' +
+          '<div class="headline">' + esc(d.headline) + ' ' + renderChips(d.finding_ids) + '</div>' +
+          (bullets ? '<ul style="margin:6px 0 0;padding-left:18px;font-size:13px;">' + bullets + '</ul>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="blind-banner">客观说明文声明：本画布严禁预设“必须立项”立场；公开专利存在自优先权日起 18 个月保密盲窗（' + esc(m.patent_blind_window || "极早期未发壁报/融资通稿的水下项目不在公开源覆盖范围") + '）。</div>' +
+      '<div class="kill-strip">' +
+        '<div class="kill-title">一票否决与立项终止红线（Kill Criteria · 触发任一条建议立即枪毙/转向）</div>' +
+        '<div class="kill-grid">' + kills + '</div>' +
+      '</div>';
+  }
+
+  // 视图 1：患者流与 T+5 沙盘
+  let currentTimeMode = "both";
+  function renderFlow() {
+    const pf = C.patient_flow || {};
+    const nodesHtml = (pf.nodes || []).map(function(n) {
+      const p0 = Math.max(4, Math.min(100, Number(n.t0_bar_pct || 50)));
+      const pl = Math.max(4, Math.min(100, Number(n.t_launch_bar_pct || 50)));
+      const dir = n.delta_direction || "stable";
+      const dirCls = dir === "shrink" ? "delta-shrink" : (dir === "expand" ? "delta-expand" : "delta-stable");
+      const dirTxt = n.delta_label || (dir === "shrink" ? "前线截流萎缩" : (dir === "expand" ? "人群扩容" : "基本稳态"));
+
+      let bars = "";
+      if (currentTimeMode === "both" || currentTimeMode === "t0") {
+        bars += '<div class="bar-line"><span style="width:92px;" class="muted">' + esc(pf.t0_year) + ' 现状</span>' +
+          '<div class="bar-track"><div class="bar-fill-t0" style="width:' + p0 + '%"></div></div>' +
+          '<strong style="min-width:130px;text-align:right;">' + esc(n.t0_value) + '</strong></div>';
+      }
+      if (currentTimeMode === "both" || currentTimeMode === "tl") {
+        bars += '<div class="bar-line"><span style="width:92px;color:var(--accent);font-weight:600;">' + esc(pf.t_launch_year) + ' 推演</span>' +
+          '<div class="bar-track"><div class="bar-fill-tl" style="width:' + pl + '%"></div></div>' +
+          '<strong style="min-width:130px;text-align:right;color:var(--accent);">' + esc(n.t_launch_value) + '</strong></div>';
+      }
+
+      return '<div class="flow-node">' +
+        '<div><strong>' + esc(n.stage_name) + '</strong><div class="muted" style="margin-top:3px;">' + esc(n.note) + ' ' + renderChips(n.finding_ids) + '</div></div>' +
+        '<div class="bar-wrap">' + bars + '</div>' +
+        '<div class="delta-tag ' + dirCls + '">' + esc(dirTxt) + '</div>' +
+      '</div>';
+    }).join("");
+
+    const driversHtml = (pf.reshuffle_drivers || []).map(function(dr) {
+      return '<div class="card">' +
+        '<h4>' + esc(dr.title) + '</h4>' +
+        '<div style="font-size:13px;">' + esc(dr.impact) + ' ' + renderChips(dr.finding_ids) + '</div>' +
+      '</div>';
+    }).join("");
+
+    document.getElementById("flowContainer").innerHTML =
+      '<div class="flow-list">' + nodesHtml + '</div>' +
+      '<h3 style="margin:18px 0 8px;font-size:14px;">' + esc(pf.t0_year) + ' → ' + esc(pf.t_launch_year) + ' 动态洗牌与注册门槛演变驱动力</h3>' +
+      '<div class="driver-grid">' + driversHtml + '</div>';
+  }
+
+  // 视图 2：四把尺子
+  let currentRole = "all";
+  function renderRulers() {
+    const rulers = C.stakeholder_rulers || {};
+    const keys = ["clinician", "patient", "payer", "pharma_bd"].filter(function(k) {
+      return currentRole === "all" || currentRole === k;
+    });
+    const cards = keys.map(function(k) {
+      const r = rulers[k] || {};
+      return '<div class="card">' +
+        '<h4>' + esc(ROLE_NAMES[k] || k) + ' ' + renderChips(r.finding_ids) + '</h4>' +
+        '<div class="kv-row"><span class="kv-label">核心度量尺子</span>' + esc(r.core_metric) + '</div>' +
+        '<div class="kv-row"><span class="kv-label">现行治疗真实痛点</span>' + esc(r.current_pain) + '</div>' +
+        '<div class="kv-row"><span class="kv-label">本方案兑现度与短板</span>' + esc(r.product_value_or_gap) + '</div>' +
+      '</div>';
+    }).join("");
+
+    const conflict = C.stakeholder_conflict_summary
+      ? '<div class="blind-banner" style="margin-top:12px;"><strong>多方博弈焦点：</strong>' + esc(C.stakeholder_conflict_summary) + '</div>'
+      : '';
+    document.getElementById("rulerContainer").innerHTML = '<div class="ruler-grid">' + cards + '</div>' + conflict;
+  }
+
+  // 视图 3：天选适应症五维标尺 & 全链条漏斗风险
+  function renderScorecards() {
+    const cards = (C.indication_scorecards || []).map(function(sc) {
+      const dims = Object.keys(DIM_NAMES).map(function(dk) {
+        const d = (sc.scores || {})[dk] || { score: 0, rationale: "" };
+        const pct = Math.max(0, Math.min(100, (Number(d.score) / 5) * 100));
+        return '<div class="dim-row">' +
+          '<div class="dim-top"><span>' + esc(DIM_NAMES[dk]) + '</span><span>' + esc(d.score) + ' / 5</span></div>' +
+          '<div class="dim-bar"><div style="width:' + pct + '%"></div></div>' +
+          '<div class="muted">' + esc(d.rationale) + ' ' + renderChips(d.finding_ids) + '</div>' +
+        '</div>';
+      }).join("");
+      return '<div class="card">' +
+        '<h4>' + esc(sc.indication_name) + ' <span class="pill">' + esc(sc.positioning || "候选切口") + '</span></h4>' +
+        dims +
+      '</div>';
+    }).join("");
+
+    const risks = (C.funnel_risks || []).map(function(rk) {
+      return '<div class="card">' +
+        '<h4>' + esc(rk.dimension) + ' <span class="pill">' + esc(rk.risk_level || "") + '</span></h4>' +
+        '<div style="font-size:13px;">' + esc(rk.assessment) + ' ' + renderChips(rk.finding_ids) + '</div>' +
+      '</div>';
+    }).join("");
+
+    document.getElementById("scoreContainer").innerHTML =
+      '<div class="score-grid">' + cards + '</div>' +
+      (risks ? '<h3 style="margin:18px 0 8px;font-size:14px;">From Target to Market 全链条开发排雷（差异化 / CMC / 临床注册 / 商业化）</h3><div class="driver-grid">' + risks + '</div>' : '');
+  }
+
+  // 视图 4：竞品格局、跨试验对比锁死与失败坟场
+  function renderCompetitors() {
+    const kw = (document.getElementById("compSearch").value || "").trim().toLowerCase();
+    const comps = (C.competitors || []).filter(function(item) {
+      if (!kw) return true;
+      const hay = [item.drug, item.sponsor, item.mechanism, item.stage, item.indication, item.differentiation].join(" ").toLowerCase();
+      return hay.indexOf(kw) !== -1;
+    });
+
+    const compRows = comps.map(function(item) {
+      return '<tr>' +
+        '<td><strong>' + esc(item.drug) + '</strong></td>' +
+        '<td>' + esc(item.sponsor) + '</td>' +
+        '<td>' + esc(item.mechanism) + '</td>' +
+        '<td><span class="pill">' + esc(item.stage) + '</span></td>' +
+        '<td>' + esc(item.indication) + '</td>' +
+        '<td>' + esc(item.differentiation) + ' ' + renderChips(item.finding_ids) + '</td>' +
+      '</tr>';
+    }).join("");
+
+    const clinRows = (C.clinical_comparisons || []).map(function(row) {
+      const modeBadge = row.is_head_to_head
+        ? '<span class="h2h-tag">头对头直接比较</span>'
+        : '<div class="indirect-lock">非头对头间接比较（仅供参考）：' + esc(row.incomparability_warning) + '</div>';
+      return '<tr>' +
+        '<td><strong>' + esc(row.agent) + '</strong><div class="muted">' + esc(row.trial_name || "") + '</div></td>' +
+        '<td>' + esc(row.population_and_line || "") + '<div class="muted">对照：' + esc(row.control_arm || "单臂/无对照") + '</div></td>' +
+        '<td><strong>' + esc(row.efficacy_summary) + '</strong>' + modeBadge + '</td>' +
+        '<td>' + esc(row.safety_summary) + '</td>' +
+        '<td>' + renderChips(row.finding_ids) + '</td>' +
+      '</tr>';
+    }).join("");
+
+    const grave = C.graveyard || {};
+    const tombs = (grave.items || []).map(function(g) {
+      const tags = (g.death_tags || []).map(function(t) { return '<span class="death-tag">' + esc(t) + '</span>'; }).join("");
+      return '<div class="tomb-card">' +
+        '<div><strong>' + esc(g.program) + '</strong> · ' + esc(g.sponsor) + ' <span class="pill">' + esc(g.phase) + '</span></div>' +
+        '<div style="margin:6px 0;">' + tags + '</div>' +
+        '<div class="muted"><strong>终止原因 (whyStopped)：</strong>' + esc(g.why_stopped) + ' ' + renderChips(g.finding_ids) + '</div>' +
+        '<div style="margin-top:6px;font-size:12.5px;"><strong>前车之鉴：</strong>' + esc(g.lesson_for_us) + '</div>' +
+      '</div>';
+    }).join("");
+
+    document.getElementById("compContainer").innerHTML =
+      '<h3 style="margin:0 0 8px;font-size:14px;">全球及中国在研/上市竞争矩阵（靶点轴 + 同适应症跨机制轴）</h3>' +
+      '<div class="table-wrap"><table><thead><tr><th>药物/研发代号</th><th>研发企业</th><th>靶点与模态</th><th>阶段</th><th>核心适应症</th><th>核心差异与进度</th></tr></thead><tbody>' +
+      (compRows || '<tr><td colspan="6" class="muted">无匹配竞品记录</td></tr>') +
+      '</tbody></table></div>' +
+      '<h3 style="margin:18px 0 8px;font-size:14px;">关键临床疗效与安全性对比（跨试验直接横比已强制锁死）</h3>' +
+      '<div class="table-wrap"><table><thead><tr><th>方案 / 试验</th><th>人群线数与对照臂</th><th>关键疗效终点</th><th>安全性（≥G3 TRAE / 停药率 / 特有毒性）</th><th>证据</th></tr></thead><tbody>' +
+      (clinRows || '<tr><td colspan="5" class="muted">尚无公开人体疗效读出数据</td></tr>') +
+      '</tbody></table></div>' +
+      '<h3 style="margin:18px 0 8px;font-size:14px;">失败/终止管线坟场（Graveyard）</h3>' +
+      (tombs ? '<div class="tomb-grid">' + tombs + '</div>' : '<div class="card muted">' + esc(grave.confirmed_zero_explanation || "") + '</div>');
+  }
+
+  // 视图 5：九宫格信源覆盖与未解决盲区
+  function renderCoverage() {
+    const cov = C.source_coverage || {};
+    const cards = Object.keys(COV_LABELS).map(function(k) {
+      const s = cov[k] || {};
+      const st = s.status || "unknown";
+      return '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;gap:8px;">' +
+          '<strong>' + esc(COV_LABELS[k]) + '</strong>' +
+          '<span class="cov-status-' + esc(st) + '">' + esc(st.toUpperCase()) + '</span>' +
+        '</div>' +
+        '<div style="margin-top:6px;font-size:13px;">' + esc(s.summary || "") + ' ' + renderChips(s.finding_ids) + '</div>' +
+        (s.dead_end_reason ? '<div class="muted" style="margin-top:4px;">DeadEnd 说明：' + esc(s.dead_end_reason) + '</div>' : '') +
+      '</div>';
+    }).join("");
+
+    const deadEnds = (C.dead_ends || []).map(function(de) {
+      return '<li><strong>' + esc(de.topic) + '：</strong>已尝试 ' + esc(de.tried) + ' → ' + esc(de.result) + '</li>';
+    }).join("");
+
+    document.getElementById("covContainer").innerHTML =
+      '<div class="cov-grid">' + cards + '</div>' +
+      (deadEnds ? '<div class="card" style="margin-top:12px;"><h4>未解决缺口与人工补充建议（DeadEnd）</h4><ul style="margin:6px 0 0;padding-left:18px;">' + deadEnds + '</ul></div>' : '');
+  }
+
+  function isNarrowDrawer() {
+    return window.matchMedia("(max-width: 1180px)").matches;
+  }
+
+  function setDrawerOpen(open) {
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    drawer.classList.toggle("open", !!open);
+    backdrop.classList.toggle("show", !!open);
+    backdrop.setAttribute("aria-hidden", open ? "false" : "true");
+    document.getElementById("closeDrawerBtn").style.display = isNarrowDrawer() ? "inline-block" : (open ? "inline-block" : "none");
+  }
+
+  // 右侧溯源抽屉：默认列全部证据；点击 [F#] 时优先置顶高亮该条，避免多卡叠在正文上难读
+  function renderDrawer(highlightFid) {
+    const ids = Object.keys(F).sort(function(a, b) {
+      return Number(a.replace(/\D/g, "")) - Number(b.replace(/\D/g, ""));
+    });
+    const ordered = highlightFid
+      ? [highlightFid].concat(ids.filter(function(id) { return id !== highlightFid; }))
+      : ids;
+    document.getElementById("drawerCount").textContent = highlightFid
+      ? "正在查看 [" + highlightFid + "] · 共 " + ids.length + " 条"
+      : "共 " + ids.length + " 条挂链证据 · 点击画布 [F#] 自动定位";
+    document.getElementById("findingsList").innerHTML = ordered.map(function(fid) {
+      const item = F[fid];
+      if (!item) return "";
+      const activeCls = fid === highlightFid ? " active" : "";
+      const secNote = item.level === "secondary" && item.secondary_note
+        ? '<div class="muted" style="margin-top:4px;">二手降级说明：' + esc(item.secondary_note) + '</div>'
+        : '';
+      return '<div class="finding-card' + activeCls + '" id="drawer-' + esc(fid) + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+          '<span class="fid-chip tier-' + esc(item.tier) + '">[' + esc(fid) + '] ' + esc(TIER_LABELS[item.tier] || item.tier) + '</span>' +
+          '<span class="pill">' + esc(LEVEL_LABELS[item.level] || item.level) + ' · 强度:' + esc(item.strength || "strong") + '</span>' +
+        '</div>' +
+        '<div style="font-weight:600;margin-top:6px;">' + esc(item.title) + '</div>' +
+        '<div class="quote-box">' + esc(item.quote) + '</div>' +
+        '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.url) + '</a>' +
+        secNote +
+      '</div>';
+    }).join("");
+
+    if (highlightFid) {
+      setDrawerOpen(true);
+      const el = document.getElementById("drawer-" + highlightFid);
+      if (el) {
+        requestAnimationFrame(function() {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    } else {
+      setDrawerOpen(false);
+    }
+  }
+
+  // 事件绑定
+  document.addEventListener("click", function(e) {
+    const chip = e.target.closest(".fid-chip[data-fid]");
+    if (chip) {
+      renderDrawer(chip.getAttribute("data-fid"));
+      return;
+    }
+    const vBtn = e.target.closest("#viewTabs .tab-btn");
+    if (vBtn) {
+      document.querySelectorAll("#viewTabs .tab-btn").forEach(function(b) { b.classList.remove("active"); });
+      vBtn.classList.add("active");
+      const v = vBtn.getAttribute("data-view");
+      document.querySelectorAll("main .section").forEach(function(sec) {
+        sec.classList.toggle("hidden", v !== "all" && sec.id !== v);
+      });
+      return;
+    }
+    const tierBtn = e.target.closest(".filter-btn[data-tier]");
+    if (tierBtn) {
+      document.querySelectorAll(".filter-btn[data-tier]").forEach(function(b) { b.classList.remove("active"); });
+      tierBtn.classList.add("active");
+      document.body.setAttribute("data-tier-filter", tierBtn.getAttribute("data-tier"));
+      return;
+    }
+    const tBtn = e.target.closest("#timeModeBtns .filter-btn");
+    if (tBtn) {
+      document.querySelectorAll("#timeModeBtns .filter-btn").forEach(function(b) { b.classList.remove("active"); });
+      tBtn.classList.add("active");
+      currentTimeMode = tBtn.getAttribute("data-tmode");
+      renderFlow();
+      return;
+    }
+    const rBtn = e.target.closest("#rulerBtns .filter-btn");
+    if (rBtn) {
+      document.querySelectorAll("#rulerBtns .filter-btn").forEach(function(b) { b.classList.remove("active"); });
+      rBtn.classList.add("active");
+      currentRole = rBtn.getAttribute("data-role");
+      renderRulers();
+    }
+  });
+
+  document.getElementById("compSearch").addEventListener("input", renderCompetitors);
+  document.getElementById("themeBtn").addEventListener("click", function() {
+    const html = document.documentElement;
+    html.setAttribute("data-theme", html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+  document.getElementById("closeDrawerBtn").addEventListener("click", function() {
+    setDrawerOpen(false);
+  });
+  document.getElementById("drawerBackdrop").addEventListener("click", function() {
+    setDrawerOpen(false);
+  });
+  window.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") setDrawerOpen(false);
+  });
+
+  renderCockpit();
+  renderFlow();
+  renderRulers();
+  renderScorecards();
+  renderCompetitors();
+  renderCoverage();
+  renderDrawer(null);
+  setDrawerOpen(false);
+})();
+</script>
+</body>
+</html>

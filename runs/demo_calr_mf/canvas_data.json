@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "title": "突变 CALR（mutCALR）靶向疗法 × 骨髓纤维化（MF）立项评估",
+    "target": "mutCALR (Exon 9 移码新抗原)",
+    "primary_indication": "骨髓纤维化（MF）及高危原发性血小板增多症（ET）",
+    "entry_mode": "模式B：靶点×适应症深评与枪毙裁决",
+    "region_scope": "中国 + 美国",
+    "retrieved_date": "2026-11-30",
+    "cutoff_date": "2026-11-30",
+    "patent_blind_window": "2025-06 至 2026-11 递交但未满 18 个月公开期的水下专利不在公开库覆盖范围"
+  },
+  "source_coverage": {
+    "target_biology_safety": {
+      "status": "verified",
+      "summary": "已核查 Open Targets 与 NEJM 原始发现文献：野生型 CALR 定位于内质网腔，Exon 9 移码突变伴随 MPL 暴露于巨核/造血干细胞膜表面，天然规避正常组织在靶毒性",
+      "finding_ids": ["F2", "F12"]
+    },
+    "molecule_code_dict": {
+      "status": "verified",
+      "summary": "已合并 Open Targets + NIH NCI Thesaurus + ChEMBL 构建全分子代号词典（INCA033989、JNJ-88549968、INCA035784 等 5 个实体）",
+      "finding_ids": ["F3"]
+    },
+    "global_trials_ctgov": {
+      "status": "verified",
+      "summary": "已按全代号批量穷举 ClinicalTrials.gov 60 项相关记录，锁定三大核心临床管线（NCT05936359、NCT06150157、NCT07008118）",
+      "finding_ids": ["F4", "F5", "F6"]
+    },
+    "china_cde_trials": {
+      "status": "verified",
+      "summary": "已核查中国 CDE 药物临床试验登记平台：进口先发分子已布局国内临床，本土企业尚无同靶点品种进入 II 期",
+      "finding_ids": ["F7"]
+    },
+    "cross_moa_indication_competitors": {
+      "status": "verified",
+      "summary": "已穷举 MF 适应症全部跨机制 II/III 期对手（共 207 项试验，重点覆盖 BET、端粒酶 Imetelstat、XPO1 Selinexor、MDM2 等）",
+      "finding_ids": ["F8", "F10"]
+    },
+    "graveyard_and_crl": {
+      "status": "verified",
+      "summary": "已拆解 MF 赛道重磅折戟项目（Navitoclax III 期 TRANSFORM-1 因症状终点未达标及血小板毒性折戟；MDM2 联合试验骨髓/胃肠毒性受限）",
+      "finding_ids": ["F9", "F10"]
+    },
+    "clinical_guidelines_soc": {
+      "status": "verified",
+      "summary": "已核查 NCCN / ELN 诊疗共识：现行四款 JAKi（芦可替尼、菲达替尼、帕克替尼、莫洛替尼）均无克隆清除能力，3 年停药率约 50%",
+      "finding_ids": ["F11"]
+    },
+    "bd_deals_and_sales": {
+      "status": "verified",
+      "summary": "Jakafi 2024 年销 27.92 亿美元；GSK 19 亿美元全现金收购 Sierra、诺华 29 亿美元全现金收购 MorphoSys 验证 MNC 高额首付买单意愿",
+      "finding_ids": ["F1", "F13"]
+    },
+    "patents_and_reconciliation": {
+      "status": "verified",
+      "summary": "已与 Incyte 10-K 年报管线及医药盘点表交叉差集对账，确认无遗漏临床期分子，并梳理抗 C 端新表位专利壁垒",
+      "finding_ids": ["F14"]
+    }
+  },
+  "decision": {
+    "verdict": "CONDITIONAL_GO",
+    "headline": "突变 CALR 是血液肿瘤罕见的「零正常细胞膜表达」真新抗原，商业与生物学双重成立；但同质化静脉单抗窗口已被 Incyte 封死，仅建议在「Type1+Type2 等效高亲和力 + 规避血浆游离抗原沉没 + 皮下长效自注射/温和双表位清除」三条硬差异同时成立时有条件立项。",
+    "finding_ids": ["F1", "F2", "F4", "F12"],
+    "rationale_bullets": [
+      {
+        "text": "天选商业底座：标杆药 Jakafi 年销近 28 亿美元但 2028 年面临专利悬崖，现行四款 JAKi 均无法清除 mutCALR 克隆，MNC 并购溢价极高",
+        "finding_ids": ["F1", "F11", "F13"]
+      },
+      {
+        "text": "时间差残酷现实：2031 年预计上市时 Incyte INCA033989 大概率已获批并前移联用芦可替尼，单纯跟随静脉 IgG1 单抗将直接沦为无效内卷",
+        "finding_ids": ["F4", "F6"]
+      },
+      {
+        "text": "明确破局切口：Incyte 自己紧急推二代分子 INCA035784 暴露了一代分子在 Type 2 突变覆盖或药代/给药便利度上的可乘之机",
+        "finding_ids": ["F6", "F12"]
+      }
+    ],
+    "kill_criteria": [
+      {
+        "condition": "候选分子在人源血浆高浓度游离分泌型 mutCALR（≥500 ng/mL）存在下，对膜表面 mutCALR-MPL 复合物的结合 EC50 漂移超过 8 倍（严重 Antigen Sink）",
+        "trigger_metric": "体外患者血浆竞争结合试验 EC50 偏移倍数 > 8x",
+        "current_signal": "文献证实患者血浆高水平可溶性 mutCALR 会大量吃掉抗体剂量，导致静脉高剂量输注负担",
+        "finding_ids": ["F12"]
+      },
+      {
+        "condition": "对 Type 2（5bp 插入型，占 mutCALR 患者约 25%-30%）原代 CD34+ 巨核细胞克隆抑制率不及 Type 1 的 60%",
+        "trigger_metric": "Type 2 vs Type 1 原代巨核集落抑制 IC50 比值 > 3x",
+        "current_signal": "Type 1 与 Type 2 C 端螺旋二级结构稳定性显著不同，一代单抗普遍偏科 Type 1",
+        "finding_ids": ["F2", "F6", "F12"]
+      },
+      {
+        "condition": "若走 CD3 TCE 双抗路线，在食蟹猴毒理或体外全血释放试验中诱发显著 IL-6/TNF-α 风暴，无法安全用于长生存期的 ET 人群",
+        "trigger_metric": "体外全血 CRS 因子释放高于 JNJ-88549968 参比或临床需住院预激给药",
+        "current_signal": "ET 患者生存期超 10-15 年，临床与监管绝不接受为降血小板承担三级 CRS 住院风险",
+        "finding_ids": ["F5", "F11"]
+      }
+    ]
+  },
+  "patient_flow": {
+    "t0_year": 2026,
+    "t_launch_year": 2031,
+    "nodes": [
+      {
+        "stage_name": "1. 原发性/继发性 MF 存量患者总池",
+        "t0_value": "美国 ~2.5 万 / 中国 ~6.5 万",
+        "t_launch_value": "美国 ~2.8 万 / 中国 ~8.0 万",
+        "t0_bar_pct": 100,
+        "t_launch_bar_pct": 100,
+        "delta_direction": "expand",
+        "delta_label": "慢病生存延长微增",
+        "note": "JAKi 改善支持治疗延长带病生存期，存量患者池缓慢自然累积",
+        "finding_ids": ["F11"]
+      },
+      {
+        "stage_name": "2. 规范骨髓活检 + MPN 驱动基因分型池",
+        "t0_value": "美 ~85% / 中 ~55%",
+        "t_launch_value": "美 ~92% / 中 ~78%",
+        "t0_bar_pct": 68,
+        "t_launch_bar_pct": 82,
+        "delta_direction": "expand",
+        "delta_label": "NGS 伴随诊断普及",
+        "note": "JAK2 / CALR / MPL 三联分子检测在国内血液专科快速下沉",
+        "finding_ids": ["F2", "F11"]
+      },
+      {
+        "stage_name": "3. mutCALR 阳性 MF 分层池（占 PMF/Post-ET MF 约 25%-30%）",
+        "t0_value": "美 ~5,400 例 / 中 ~1.0 万例",
+        "t_launch_value": "美 ~6,500 例 / 中 ~1.6 万例",
+        "t0_bar_pct": 32,
+        "t_launch_bar_pct": 38,
+        "delta_direction": "expand",
+        "delta_label": "检出率提升",
+        "note": "若叠加相邻适应症高危 mutCALR ET，总突变人群可放大约 3.5 倍",
+        "finding_ids": ["F2"]
+      },
+      {
+        "stage_name": "4. 2031 年本品上市真实可及患者池（扣减先发药截流）",
+        "t0_value": "今日 0 款靶向 mutCALR 获批药（二线全空白）",
+        "t_launch_value": "先发静脉单抗截流 ~55%，残余池聚焦皮下换药/Type 2/单抗次优应答及中国本土可及人群",
+        "t0_bar_pct": 30,
+        "t_launch_bar_pct": 16,
+        "delta_direction": "shrink",
+        "delta_label": "前线先发药截流 -45%",
+        "note": "绝不能按今日二线 100% 空白拍脑袋算 2031 年份额，必须靠皮下给药或广谱克隆清除抢存量与增量",
+        "finding_ids": ["F4", "F6", "F8"]
+      }
+    ],
+    "reshuffle_drivers": [
+      {
+        "title": "同靶点先发霸主 INCA033989 前移一线联用截流",
+        "impact": "Incyte 正同步推进单药与联合芦可替尼方案，预计 2028-2030 年间率先获批，封堵普通静脉单抗的二线单臂加速通道",
+        "finding_ids": ["F4", "F14"]
+      },
+      {
+        "title": "跨机制新药（Pelabresib / Momelotinib）抬升注册终点门槛",
+        "impact": "Navitoclax 仅达标 SVR35 却折戟 TSS50 证明 FDA 对 MF 要求「缩脾+症状改善」双硬核，未来新药更需拿出 VAF 克隆清除与无进展生存硬证据",
+        "finding_ids": ["F8", "F9"]
+      }
+    ]
+  },
+  "stakeholder_rulers": {
+    "clinician": {
+      "core_metric": "SVR35 + TSS50 双达标、mutCALR 等位基因负荷（VAF）≥50% 下降及骨髓纤维化逆转",
+      "current_pain": "四款 JAKi 治标不治本，中位 3 年半数患者失敏或因 3-4 级血细胞减少被迫减量停药",
+      "product_value_or_gap": "精准打击突变克隆表面复合物，不伤野生型正常造血干细胞，具备真正疾病修饰（DMT）潜力",
+      "finding_ids": ["F2", "F11"]
+    },
+    "patient": {
+      "core_metric": "摆脱频繁输血、消除盗汗骨痛巨脾腹胀、长期给药便利度（居家皮下注射 vs 频繁跑医院静脉输注）",
+      "current_pain": "MF/ET 病程长达数年至十余年，静脉输注与血液学毒性严重侵蚀日常生活体面",
+      "product_value_or_gap": "若做成高生物利用度皮下制剂（Q2W/Q4W）且无胃肠/血小板毒性，患者长期依从性将碾压小分子细胞毒联用方案",
+      "finding_ids": ["F9", "F10", "F11"]
+    },
+    "payer": {
+      "core_metric": "伴随诊断锁定高获益亚群、减少异基因造血干细胞移植与长期输血费用",
+      "current_pain": "泛人群昂贵联合方案（如 BETi+JAKi）若无明确生存获益，欧美 HTA 与国内国谈极难给溢价",
+      "product_value_or_gap": "PCR/NGS 测 CALR 突变即可 100% 精准圈定支付边界，杜绝超适应症滥用，医保预算可控",
+      "finding_ids": ["F2", "F8", "F11"]
+    },
+    "pharma_bd": {
+      "core_metric": "MF 首发快批 + ET 大人群扩适应症（Pipeline-in-a-Product）及填补血液瘤专利悬崖",
+      "current_pain": "单做 MF 二线 mutCALR 全球患者池偏窄，难以独立支撑 10 亿美元级重磅单品预期",
+      "product_value_or_gap": "天然打通 mutCALR MF → 高危 ET 全谱系，契合跨国药企以 15-30 亿美元级全现金并购成熟血液瘤资产的胃口",
+      "finding_ids": ["F1", "F13"]
+    }
+  },
+  "stakeholder_conflict_summary": "TCE 双抗（如 JNJ-88549968）杀伤力猛、医生在晚期高危 MF 中愿意尝试，但一旦有轻中度 CRS 就难以被长生存期、追求生活体面的 ET 患者和监管接受；反之，双表位/低沉没皮下抗体虽起效略温和，却能同时通吃 MF 与 ET 两大商业池。",
+  "indication_scorecards": [
+    {
+      "indication_name": "mutCALR 骨髓纤维化（MF，首发快批切口）",
+      "positioning": "首发注册切口",
+      "scores": {
+        "commercial_validation": {
+          "score": 5,
+          "rationale": "Jakafi 2024 年净销售额 27.92 亿美元，GSK/诺华先后重金并购同适应症资产，商业付费意愿已彻底验证",
+          "finding_ids": ["F1", "F13"]
+        },
+        "soc_hard_gap": {
+          "score": 5,
+          "rationale": "现行四款 JAKi 均无法清除 mutCALR 克隆，3 年停药率高达 ~50%，二线缺乏低骨髓毒性新机制",
+          "finding_ids": ["F11"]
+        },
+        "stratification_clarity": {
+          "score": 5,
+          "rationale": "CALR Exon 9 移码突变是常规分子诊断金标准，阳性阴性界限一刀切清，零筛选模糊地带",
+          "finding_ids": ["F2"]
+        },
+        "multi_moa_fit": {
+          "score": 4.5,
+          "rationale": "既可单药救治 JAKi 失败人群，又能与芦可替尼在胞外/胞内双阻断 MPL-JAK 通路且不叠加血小板毒性",
+          "finding_ids": ["F4", "F11"]
+        },
+        "indication_expansion": {
+          "score": 5,
+          "rationale": "同一分子无需改构即可无缝拓展至发病基数大 3 倍以上的 mutCALR 原发性血小板增多症（ET）",
+          "finding_ids": ["F4", "F5"]
+        }
+      }
+    },
+    {
+      "indication_name": "高危原发性血小板增多症（mutCALR ET，商业放大适应症）",
+      "positioning": "谱系拓展第二曲线",
+      "scores": {
+        "commercial_validation": {
+          "score": 4,
+          "rationale": "羟基脲耐药/不耐受 ET 二线长期缺新药，Besremi 等干扰素耐受受限，市场亟待低毒靶向药",
+          "finding_ids": ["F4", "F11"]
+        },
+        "soc_hard_gap": {
+          "score": 4,
+          "rationale": "羟基脲与干扰素仅非特异压制血象，无法阻止约 10%-15% 患者远期向继发性 MF 或白血病转化",
+          "finding_ids": ["F2", "F11"]
+        },
+        "stratification_clarity": {
+          "score": 5,
+          "rationale": "CALR 突变占 JAK2 阴性 ET 的 67%-88%，诊断路径完全成熟",
+          "finding_ids": ["F2"]
+        },
+        "multi_moa_fit": {
+          "score": 4,
+          "rationale": "单药皮下维持即可替代羟基脲/干扰素，对安全窗要求极高",
+          "finding_ids": ["F4", "F5"]
+        },
+        "indication_expansion": {
+          "score": 4.5,
+          "rationale": "向更早期克隆性造血干预前移，延长单患者用药周期（DOT）",
+          "finding_ids": ["F2"]
+        }
+      }
+    }
+  ],
+  "funnel_risks": [
+    {
+      "dimension": "药代与表位设计风险：血浆游离 mutCALR 抗原沉没效应（Antigen Sink）",
+      "risk_level": "高风险（核心技术胜负手）",
+      "assessment": "患者血浆游离 mutCALR 会中和常规抗体；必须筛选优先识别膜结合态 mutCALR-MPL 复合物构象或 pH 依赖洗脱抗体，否则单次给药剂量过大将堵死皮下制剂路径",
+      "finding_ids": ["F12"]
+    },
+    {
+      "dimension": "CMC 制剂壁垒：高浓度皮下注射液黏度与稳定性",
+      "risk_level": "中等风险",
+      "assessment": "若目标剂量为 300-600 mg SC，需前置验证 ≥150 mg/mL 制剂黏度或透明质酸酶联用专利自由度（FTO）",
+      "finding_ids": ["F6", "F14"]
+    },
+    {
+      "dimension": "临床注册门槛漂移：单终点缩脾不再够用",
+      "risk_level": "高风险",
+      "assessment": "吸取 Navitoclax 教训，II 期起必须同步锁定 SVR35、TSS50 与骨髓/外周血 VAF 下降相关性",
+      "finding_ids": ["F8", "F9"]
+    }
+  ],
+  "competitors": [
+    {
+      "drug": "INCA033989",
+      "sponsor": "Incyte",
+      "mechanism": "抗 mutCALR 全人源 IgG1 单抗（Fc 效应沉默）",
+      "stage": "Phase I/II 扩展推进",
+      "indication": "mutCALR MF / ET（单药及联合芦可替尼）",
+      "differentiation": "全球首创且进度领先 2-3 年；已在中美同步布局临床，但需静脉给药且面临一代分子药代/亚型优化需求",
+      "finding_ids": ["F3", "F4", "F7"]
+    },
+    {
+      "drug": "JNJ-88549968",
+      "sponsor": "Johnson & Johnson (Janssen)",
+      "mechanism": "CD3 × mutCALR 双特异 T 细胞衔接器（TCE）",
+      "stage": "Phase I (NCT06150157)",
+      "indication": "复发/难治 mutCALR ET / MF",
+      "differentiation": "直接招募 T 细胞杀伤突变克隆，理论清除深度更强，但 CRS 与血小板波动安全窗是最大考验",
+      "finding_ids": ["F3", "F5"]
+    },
+    {
+      "drug": "INCA035784",
+      "sponsor": "Incyte",
+      "mechanism": "二代广谱抗 mutCALR 抗体",
+      "stage": "Phase I (NCT07008118)",
+      "indication": "mutCALR MPN",
+      "differentiation": "Incyte 自我迭代品种，侧面印证一代抗体在全突变亚型等效结合或给药间隔上仍有工程优化空间",
+      "finding_ids": ["F3", "F6"]
+    },
+    {
+      "drug": "Pelabresib (CPI-0610)",
+      "sponsor": "Novartis (收购 MorphoSys)",
+      "mechanism": "跨机制对手：BET 抑制剂 + 芦可替尼",
+      "stage": "Phase III 已读出 (MANIFEST-2)",
+      "indication": "JAKi 初治一线 MF（不限突变）",
+      "differentiation": "一线 SVR35 达 65.9%，但 TSS50 统计学边缘且不特异清除 CALR 克隆，伴一定血小板减少",
+      "finding_ids": ["F8", "F13"]
+    }
+  ],
+  "clinical_comparisons": [
+    {
+      "agent": "INCA033989 (NCT05936359)",
+      "trial_name": "Phase 1 mutCALR ET/MF 队列",
+      "population_and_line": "既往治疗失败/不耐受的 mutCALR 阳性 ET 及 MF",
+      "control_arm": "单臂开放标签剂量递增/扩展",
+      "efficacy_summary": "早期临床观察到快速外周血象控制、脾脏缩小信号与 mutCALR VAF 下降",
+      "safety_summary": "整体耐受良好，因野生型 CALR 不在正常细胞膜表达，未见重度泛骨髓抑制信号",
+      "is_head_to_head": false,
+      "incomparability_warning": "早期单臂 I 期小样本探索数据，入组严格限定 mutCALR 阳性亚群，严禁与全人群 III 期随机双盲试验（如 MANIFEST-2）绝对比率直接横比",
+      "finding_ids": ["F2", "F4"]
+    },
+    {
+      "agent": "Pelabresib + Ruxolitinib (MANIFEST-2)",
+      "trial_name": "NCT04603495 Phase 3",
+      "population_and_line": "JAKi 初治一线全人群 MF（含 JAK2/CALR/MPL）",
+      "control_arm": "安慰剂 + 芦可替尼（随机双盲头对头）",
+      "efficacy_summary": "24 周 SVR35 65.9% vs 35.2% (p<0.001)；TSS50 52.3% vs 46.3%（未达标称显著性）",
+      "safety_summary": "≥3 级贫血约 23%，≥3 级血小板减少约 9%（高于单药对照组），存在胃肠道不良反应",
+      "is_head_to_head": true,
+      "incomparability_warning": "",
+      "finding_ids": ["F8"]
+    }
+  ],
+  "graveyard": {
+    "confirmed_zero_explanation": "",
+    "items": [
+      {
+        "program": "Navitoclax + Ruxolitinib (TRANSFORM-1)",
+        "sponsor": "AbbVie",
+        "phase": "Phase III (NCT04472598)",
+        "death_tags": ["futility", "safety", "regulatory"],
+        "why_stopped": "虽 24 周 SVR35 较对照翻倍，但症状终点 TSS 未改善且伴高比例 ≥3 级血小板减少毒性，无法获批一线后终止",
+        "lesson_for_us": "证明在 MF 中「以牺牲血小板和患者体面为代价换取缩脾」的路已被监管堵死，非骨髓抑制性的精准靶向更具优势",
+        "finding_ids": ["F9"]
+      },
+      {
+        "program": "Navtemadlin (KRT-232) 部分联合队列",
+        "sponsor": "Kartos Therapeutics",
+        "phase": "Phase Ib/II & Phase III",
+        "death_tags": ["safety"],
+        "why_stopped": "泛 p53-MDM2 激活在正常造血与胃肠上皮产生在靶剂量限制性毒性（血细胞减少、恶心腹泻），限制联合足量给药",
+        "lesson_for_us": "对比之下，mutCALR 仅表达于突变克隆细胞膜，安全窗在机制底层显著优于细胞内泛凋亡靶点",
+        "finding_ids": ["F10"]
+      }
+    ]
+  },
+  "dead_ends": [
+    {
+      "topic": "INCA035784 完整氨基酸序列与精确结合表位晶体常数",
+      "tried": "检索 NCIt C218312、CT.gov NCT07008118 与公开专利摘要",
+      "result": "目前处于首次人体 I 期早期，完整 INN 序列清单尚未解封公开，需持续追踪 WHO Proposed INN 名单"
+    }
+  ]
+}
